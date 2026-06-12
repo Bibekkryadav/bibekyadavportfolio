@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bibek Kumar Yadav — ECE Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://kit.fontawesome.com/03e8492b37.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div class="preloader" id="preloader">
+  <div class="preloader-inner">
+    <div class="preloader-circuit">
+      <svg width="110" height="110" viewBox="0 0 110 110">
+        <circle cx="55" cy="55" r="48" fill="none" stroke="rgba(0,212,255,0.08)" stroke-width="1"/>
+        <circle cx="55" cy="55" r="48" fill="none" stroke="var(--cyan)" stroke-width="2"
+          stroke-dasharray="301" stroke-dashoffset="301" class="preloader-ring"/>
+        <circle cx="55" cy="55" r="5" fill="var(--cyan)"/>
+        <!-- Corner nodes -->
+        <circle cx="55" cy="7"  r="3" fill="var(--cyan)" opacity=".7"/>
+        <circle cx="103" cy="55" r="3" fill="var(--cyan)" opacity=".7"/>
+        <circle cx="55" cy="103" r="3" fill="var(--cyan)" opacity=".7"/>
+        <circle cx="7"  cy="55" r="3" fill="var(--cyan)" opacity=".7"/>
+        <!-- Trace lines -->
+        <line x1="7" y1="55" x2="50" y2="55" stroke="rgba(0,212,255,.3)" stroke-width="1"/>
+        <line x1="60" y1="55" x2="103" y2="55" stroke="rgba(0,212,255,.3)" stroke-width="1"/>
+        <line x1="55" y1="7" x2="55" y2="50" stroke="rgba(0,212,255,.3)" stroke-width="1"/>
+        <line x1="55" y1="60" x2="55" y2="103" stroke="rgba(0,212,255,.3)" stroke-width="1"/>
+        <!-- Resistor symbol centre -->
+        <rect x="46" y="50" width="18" height="10" fill="none" stroke="rgba(0,212,255,.4)" stroke-width="1" rx="1"/>
+      </svg>
+    </div>
+    <div class="preloader-name">Bibek<span class="cyan">.</span>exe</div>
+    <div class="preloader-bar-wrap"><div class="preloader-bar" id="preloader-bar"></div></div>
+    <div class="preloader-status mono" id="preloader-percent">Booting system...</div>
+  </div>
+</div>
+
+<!-- Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-trail" id="cursor-trail"></div>
+
+<!-- Theme Toggle -->
+<button class="theme-toggle" id="theme-toggle" title="Toggle Theme">
+  <i class="fas fa-sun" id="theme-icon"></i>
+</button>
+
+<!-- Scroll Progress -->
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<!-- NAVBAR -->
+<header id="header">
+  <nav class="navbar">
+    <div class="logo">
+      <a href="#home">
+        <i class="fas fa-microchip logo-icon"></i>
+        <span class="logo-text">BK<span class="cyan">.</span>dev</span>
+      </a>
+    </div>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#home"><i class="fas fa-house-signal"></i><span>Home</span></a></li>
+      <li><a href="#about"><i class="fas fa-id-badge"></i><span>About</span></a></li>
+      <li><a href="#services"><i class="fas fa-cogs"></i><span>Services</span></a></li>
+      <li><a href="#portfolio"><i class="fas fa-folder-open"></i><span>Portfolio</span></a></li>
+      <li><a href="#techstack"><i class="fas fa-layer-group"></i><span>Stack</span></a></li>
+      <li><a href="#timeline"><i class="fas fa-stream"></i><span>Journey</span></a></li>
+      <li><a href="#certifications"><i class="fas fa-certificate"></i><span>Certs</span></a></li>
+      <li><a href="#testimonials"><i class="fas fa-comments"></i><span>Reviews</span></a></li>
+      <li><a href="#contact"><i class="fas fa-satellite-dish"></i><span>Contact</span></a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+</header>
+
+<!-- ══════════════════════════════════
+     HERO
+══════════════════════════════════ -->
+<section id="home" class="hero">
+  <canvas id="particles-canvas"></canvas>
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        <span class="mono">SIGNAL ACTIVE</span>
+        <span class="badge-sep">|</span>
+        <i class="fas fa-broadcast-tower"></i>
+        <span>ECE Student · Nepal</span>
+      </div>
+      <h1 class="hero-title">
+        <span class="hero-greeting mono">// Hello, World!</span>
+        <span class="hero-name">Bibek Kumar<br><span class="cyan">Yadav</span></span>
+      </h1>
+      <p class="hero-sub">I'm a <span id="typed"></span><span class="cursor-blink">▌</span></p>
+      <p class="hero-desc">
+        Electronics Communication &amp; Information Engineering Student at
+        <strong>Advanced College of Engineering &amp; Management, TU</strong> —
+        building circuits, systems, and stunning digital experiences from Kathmandu, Nepal.
+      </p>
+
+      <!-- ECE info chips -->
+      <div class="hero-chips">
+        <div class="hero-chip"><i class="fas fa-microchip"></i> ECE · ACEM · TU</div>
+        <div class="hero-chip"><i class="fas fa-map-marker-alt"></i> Kathmandu, Nepal</div>
+        <div class="hero-chip"><i class="fas fa-leaf"></i> IT Head · CCRC Eco Club</div>
+        <div class="hero-chip"><i class="fab fa-python"></i> Python · C · JS</div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#portfolio" class="btn btn-primary"><i class="fas fa-bolt"></i><span>View Projects</span></a>
+        <a href="#contact" class="btn btn-ghost"><i class="fas fa-satellite-dish"></i><span>Get In Touch</span></a>
+        <a href="bibek-cv.pdf" download class="btn btn-ghost"><i class="fas fa-download"></i><span>Resume</span></a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat"><span class="num mono" data-count="15">0</span><span class="stat-plus">+</span><span class="label">Projects</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="num mono" data-count="2">0</span><span class="stat-plus">+</span><span class="label">Years Exp.</span></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="num mono" data-count="8">0</span><span class="stat-plus">+</span><span class="label">Clients</span></div>
+      </div>
+    </div>
+
+    <div class="hero-visual">
+      <div class="photo-wrapper">
+        <!-- Spinning ring icons -->
+        <div class="ring-icons">
+          <div class="ring-icon ri1"><i class="fas fa-microchip"></i></div>
+          <div class="ring-icon ri2"><i class="fas fa-wifi"></i></div>
+          <div class="ring-icon ri3"><i class="fas fa-wave-square"></i></div>
+          <div class="ring-icon ri4"><i class="fas fa-network-wired"></i></div>
+        </div>
+        <div class="photo-rings">
+          <div class="ring r1"></div>
+          <div class="ring r2"></div>
+          <div class="ring r3"></div>
+        </div>
+        <div class="photo-hex">
+          <img src="WhatsApp Image 2026-06-06 at 10.20.55.jpeg" alt="Bibek Kumar Yadav">
+        </div>
+        <div class="floating-tag tag-1"><i class="fas fa-microchip"></i> ECE Student</div>
+        <div class="floating-tag tag-2"><i class="fas fa-broadcast-tower"></i> IoT Builder</div>
+        <div class="floating-tag tag-3"><i class="fas fa-code"></i> Web Dev</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-hint">
+    <div class="scroll-mouse"><div class="scroll-wheel"></div></div>
+    <span class="mono">SCROLL DOWN</span>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     ABOUT
+══════════════════════════════════ -->
+<section id="about" class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-id-badge"></i> ABOUT ME</span>
+      <h2 class="section-title">Engineering Mind,<br><span>Creative Soul</span></h2>
+    </div>
+    <div class="about-layout">
+
+      <!-- ID Card column -->
+      <div class="about-card-col">
+        <div class="id-card">
+          <div class="id-card-header">
+            <div class="id-stripe"></div>
+            <div class="id-header-text">
+              <span class="mono id-dept">DEPT. OF ECE</span>
+              <span class="id-uni">ACEM · TU · Nepal</span>
+            </div>
+            <i class="fas fa-microchip id-header-icon"></i>
+          </div>
+          <div class="id-photo-wrap">
+            <img src="https://ui-avatars.com/api/?name=BK&amp;background=00d4ff&amp;color=0a0a0f&amp;size=400" alt="Bibek Yadav" onerror="this.src='https://ui-avatars.com/api/?name=BK&amp;background=00d4ff&amp;color=0a0a0f&amp;size=400'">
+            <div class="id-photo-overlay"></div>
+            <!-- Circuit overlay SVG -->
+            <svg class="id-photo-circuit" viewBox="0 0 300 220" preserveAspectRatio="none">
+              <line x1="0" y1="180" x2="60" y2="180" stroke="#00d4ff" stroke-width="1"/>
+              <rect x="60" y="173" width="14" height="14" fill="none" stroke="#00d4ff" stroke-width="1"/>
+              <line x1="74" y1="180" x2="110" y2="180" stroke="#00d4ff" stroke-width="1"/>
+              <circle cx="116" cy="180" r="6" fill="none" stroke="#00d4ff" stroke-width="1"/>
+              <line x1="122" y1="180" x2="300" y2="180" stroke="#00d4ff" stroke-width="1"/>
+              <line x1="240" y1="0" x2="240" y2="173" stroke="#00d4ff" stroke-width="1"/>
+              <circle cx="240" cy="180" r="3" fill="#00d4ff"/>
+            </svg>
+          </div>
+          <div class="id-body">
+            <h3 class="id-name">Bibek Kumar Yadav</h3>
+            <p class="mono id-role"><i class="fas fa-broadcast-tower"></i> Electronics &amp; Communication Engineer</p>
+            <div class="id-badges">
+              <span><i class="fas fa-map-marker-alt"></i> Siraha-22, Madhesh</span>
+              <span><i class="fas fa-graduation-cap"></i> B.E. ECE · TU</span>
+              <span><i class="fas fa-city"></i> Kathmandu</span>
+              <span><i class="fas fa-leaf"></i> CCRC IT Head</span>
+            </div>
+          </div>
+          <div class="id-footer">
+            <div class="id-barcode"></div>
+            <span class="mono id-code">ECE-BKY-2025</span>
+          </div>
+        </div>
+
+        <div class="mini-stats">
+          <div class="mini-stat-card"><i class="fas fa-project-diagram"></i><span class="mono msn">15+</span><span>Projects</span></div>
+          <div class="mini-stat-card"><i class="fas fa-clock"></i><span class="mono msn">2+</span><span>Years</span></div>
+          <div class="mini-stat-card"><i class="fas fa-users"></i><span class="mono msn">8+</span><span>Clients</span></div>
+        </div>
+      </div>
+
+      <!-- Details column -->
+      <div class="about-details-col">
+        <div class="about-bio">
+          <p>I'm pursuing a <strong>B.E. in Electronics Communication &amp; Information Engineering</strong> at <strong>Advanced College of Engineering and Management (ACEM)</strong>, affiliated with Tribhuvan University, Kathmandu. I have deep interest in <span class="cyan-text">electronics, communication systems, and software development</span>. I actively build projects to sharpen practical skills — from embedded systems to full web apps. I served as <strong>IT Head of the CCRC Eco Club</strong>, managing digital platforms, social media, and graphic design for events and campaigns.</p>
+        </div>
+
+        <div class="competency-section">
+          <span class="mono comp-heading">// Core Competencies</span>
+          <div class="competency-grid">
+            <div class="comp-chip"><i class="fas fa-broadcast-tower"></i><span>Signal Processing</span></div>
+            <div class="comp-chip"><i class="fas fa-network-wired"></i><span>Computer Networks</span></div>
+            <div class="comp-chip"><i class="fas fa-robot"></i><span>Embedded Systems</span></div>
+            <div class="comp-chip"><i class="fas fa-laptop-code"></i><span>Front-End Dev</span></div>
+            <div class="comp-chip"><i class="fas fa-project-diagram"></i><span>Circuit Design</span></div>
+            <div class="comp-chip"><i class="fas fa-wifi"></i><span>IoT Systems</span></div>
+            <div class="comp-chip"><i class="fas fa-paint-brush"></i><span>Graphic Design</span></div>
+            <div class="comp-chip"><i class="fab fa-python"></i><span>Python / C</span></div>
+            <div class="comp-chip"><i class="fas fa-wave-square"></i><span>Digital Electronics</span></div>
+            <div class="comp-chip"><i class="fas fa-share-alt"></i><span>Social Media IT</span></div>
+          </div>
+        </div>
+
+        <div class="skills-section">
+          <span class="mono comp-heading">// Technical Proficiency</span>
+          <div class="skills-list">
+            <div class="skill-item"><div class="skill-info"><span><i class="fas fa-code"></i> HTML / CSS / JavaScript</span><span class="mono">92%</span></div><div class="skill-bar"><div class="skill-fill" data-width="92"></div></div></div>
+            <div class="skill-item"><div class="skill-info"><span><i class="fab fa-python"></i> Python</span><span class="mono">80%</span></div><div class="skill-bar"><div class="skill-fill" data-width="80"></div></div></div>
+            <div class="skill-item"><div class="skill-info"><span><i class="fas fa-microchip"></i> C / Embedded Systems</span><span class="mono">75%</span></div><div class="skill-bar"><div class="skill-fill" data-width="75"></div></div></div>
+            <div class="skill-item"><div class="skill-info"><span><i class="fas fa-paint-brush"></i> Adobe Photoshop / Design</span><span class="mono">85%</span></div><div class="skill-bar"><div class="skill-fill" data-width="85"></div></div></div>
+            <div class="skill-item"><div class="skill-info"><span><i class="fas fa-project-diagram"></i> Circuit &amp; PCB Design</span><span class="mono">70%</span></div><div class="skill-bar"><div class="skill-fill" data-width="70"></div></div></div>
+          </div>
+        </div>
+
+        <div class="about-tools-row">
+          <a href="bibek-cv.pdf" download class="btn btn-primary"><i class="fas fa-download"></i><span>Download CV</span></a>
+          <div class="tool-pills">
+            <span><i class="fab fa-python"></i> Python</span>
+            <span><i class="fas fa-code"></i> HTML/CSS/JS</span>
+            <span><i class="fas fa-paint-brush"></i> Adobe PS</span>
+            <span>Arduino</span>
+            <span>Proteus</span>
+            <span>VS Code</span>
+            <span><i class="fas fa-code-branch"></i> Git</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     SERVICES
+══════════════════════════════════ -->
+<section id="services" class="section dark-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-cogs"></i> WHAT I DO</span>
+      <h2 class="section-title">Core <span>Capabilities</span></h2>
+      <p class="section-sub">Bridging hardware engineering with software development — from signal to screen.</p>
+    </div>
+    <div class="services-layout">
+
+      <!-- Feature card -->
+      <div class="service-hero-card">
+        <div class="shc-icon-bg"><i class="fas fa-broadcast-tower"></i></div>
+        <div class="shc-content">
+          <span class="mono shc-badge"><i class="fas fa-star"></i> CORE SPECIALIZATION</span>
+          <h3>Electronic Systems &amp;<br>Digital Integration</h3>
+          <p>End-to-end solutions connecting physical hardware with digital interfaces — IoT dashboards, embedded systems, and real-time web apps via MQTT, UART, SPI, I2C protocols.</p>
+          <ul class="shc-list">
+            <li><i class="fas fa-check-circle"></i> IoT Device Communication &amp; Monitoring</li>
+            <li><i class="fas fa-check-circle"></i> Real-time Sensor Data Dashboards</li>
+            <li><i class="fas fa-check-circle"></i> Embedded C / Arduino Programming</li>
+            <li><i class="fas fa-check-circle"></i> Serial Protocol Design (UART / SPI / I2C)</li>
+          </ul>
+        </div>
+        <div class="shc-deco-circuit">
+          <svg viewBox="0 0 220 120" width="220" height="120">
+            <line x1="0" y1="60" x2="50" y2="60" stroke="var(--cyan)" stroke-width="1.5" opacity=".4"/>
+            <rect x="50" y="48" width="24" height="24" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity=".4"/>
+            <line x1="74" y1="60" x2="110" y2="60" stroke="var(--cyan)" stroke-width="1.5" opacity=".4"/>
+            <circle cx="122" cy="60" r="12" fill="none" stroke="var(--cyan)" stroke-width="1.5" opacity=".4"/>
+            <line x1="134" y1="60" x2="180" y2="60" stroke="var(--cyan)" stroke-width="1.5" opacity=".4"/>
+            <circle cx="190" cy="60" r="5" fill="var(--cyan)" opacity=".4"/>
+            <line x1="110" y1="0" x2="110" y2="48" stroke="var(--cyan)" stroke-width="1" opacity=".3"/>
+            <line x1="110" y1="72" x2="110" y2="120" stroke="var(--cyan)" stroke-width="1" opacity=".3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Service cards grid -->
+      <div class="services-cards-grid">
+        <div class="service-card">
+          <div class="sc-top"><div class="sc-icon"><i class="fas fa-laptop-code"></i></div><span class="sc-num mono">01</span></div>
+          <h4>Web Development</h4>
+          <p>Responsive, pixel-perfect websites and web apps. Clean HTML, CSS &amp; JS — fast, accessible, modern.</p>
+          <div class="sc-tags"><span>HTML/CSS</span><span>JavaScript</span><span>React</span></div>
+        </div>
+        <div class="service-card">
+          <div class="sc-top"><div class="sc-icon"><i class="fab fa-python"></i></div><span class="sc-num mono">02</span></div>
+          <h4>Python Development</h4>
+          <p>Scripting, automation, data processing and backend tools using Python.</p>
+          <div class="sc-tags"><span>Python</span><span>Automation</span><span>Scripts</span></div>
+        </div>
+        <div class="service-card">
+          <div class="sc-top"><div class="sc-icon"><i class="fas fa-paint-brush"></i></div><span class="sc-num mono">03</span></div>
+          <h4>Graphic Design</h4>
+          <p>Posters, banners, and digital graphics for events, social media, and awareness campaigns.</p>
+          <div class="sc-tags"><span>Photoshop</span><span>Canva</span><span>Figma</span></div>
+        </div>
+        <div class="service-card">
+          <div class="sc-top"><div class="sc-icon"><i class="fas fa-wifi"></i></div><span class="sc-num mono">04</span></div>
+          <h4>IoT Solutions</h4>
+          <p>Smart connected devices — home automation, environmental monitoring, sensor dashboards.</p>
+          <div class="sc-tags"><span>MQTT</span><span>NodeMCU</span><span>Cloud</span></div>
+        </div>
+        <div class="service-card">
+          <div class="sc-top"><div class="sc-icon"><i class="fas fa-share-alt"></i></div><span class="sc-num mono">05</span></div>
+          <h4>Digital &amp; IT Management</h4>
+          <p>Managing social media, digital content creation, and club/org IT operations.</p>
+          <div class="sc-tags"><span>Social Media</span><span>Content</span><span>IT Mgmt</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     PORTFOLIO
+══════════════════════════════════ -->
+<section id="portfolio" class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-folder-open"></i> MY WORK</span>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all"><i class="fas fa-th"></i> All</button>
+      <button class="filter-btn" data-filter="web"><i class="fas fa-globe"></i> Web</button>
+      <button class="filter-btn" data-filter="app"><i class="fas fa-mobile-alt"></i> App</button>
+      <button class="filter-btn" data-filter="design"><i class="fas fa-paint-brush"></i> Design</button>
+      <button class="filter-btn" data-filter="ece"><i class="fas fa-microchip"></i> ECE</button>
+    </div>
+    <div class="portfolio-grid" id="portfolio-grid">
+      <div class="project-card large" data-cat="web">
+        <div class="project-img">
+          <img src="Screenshot 2026-06-12 120349.png" alt="MerroCV Website" onerror="this.parentElement.classList.add('pimg-fallback')">
+          <div class="project-overlay"><a href="MeroCV (9).html" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a></div>
+          <div class="proj-badge"><i class="fas fa-globe"></i> Web</div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Web Design</span>
+          <h3>MeroCV Website</h3>
+          <p>A heartfelt site built with HTML, CSS .React &amp; JS — showcasing clean front-end development skills.</p>
+          <a href="https://6a2ba6d20ce3e103761898b8--cvtemplete.netlify.app/" target="_blank" class="project-cta">Visit Site <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="project-card" data-cat="web">
+        <div class="project-img">
+          <div class="pimg-ece-bg"><i class="fas fa-user-circle pimg-icon"></i></div>
+          <div class="project-overlay"><a href="https://bibekkryadavportfolio.netlify.app" target="_blank" class="project-link"><i class="fas fa-external-link-alt"></i></a></div>
+          <div class="proj-badge"><i class="fas fa-id-badge"></i> Portfolio</div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Personal Portfolio</span>
+          <h3>Portfolio Website</h3>
+          <p>Personal portfolio showcasing projects, skills and experience — built with HTML, CSS &amp; JS.</p>
+          <a href="https://bibekkryadavportfolio.netlify.app" target="_blank" class="project-cta">Visit <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="project-card" data-cat="app">
+        <div class="project-img">
+          <img src="image/work-2.png" alt="Music App" onerror="this.parentElement.classList.add('pimg-fallback')">
+          <div class="project-overlay"><a href="https://youtu.be/u3h1DvwH6yM" target="_blank" class="project-link"><i class="fas fa-play"></i></a></div>
+          <div class="proj-badge"><i class="fas fa-music"></i> App</div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">App Design</span>
+          <h3>Music App UI</h3>
+          <p>Modern music app design — discover, share, and enjoy music seamlessly.</p>
+          <a href="https://youtu.be/u3h1DvwH6yM" target="_blank" class="project-cta">Watch Demo <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="project-card" data-cat="design">
+        <div class="project-img">
+          <img src="image/work-3.png" alt="Banner Design" onerror="this.parentElement.classList.add('pimg-fallback')">
+          <div class="project-overlay"><a href="image/project.pdf" download class="project-link"><i class="fas fa-download"></i></a></div>
+          <div class="proj-badge"><i class="fas fa-paint-brush"></i> Design</div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Graphic Design</span>
+          <h3>CCRC Event Banners</h3>
+          <p>Posters &amp; banners for CCRC Eco Club awareness campaigns and events.</p>
+          <a href="image/project.pdf" download class="project-cta">Download <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="project-card" data-cat="ece">
+        <div class="project-img">
+          <div class="pimg-ece-bg"><i class="fas fa-robot pimg-icon"></i></div>
+          <div class="project-overlay"><a href="#" class="project-link"><i class="fas fa-external-link-alt"></i></a></div>
+          <div class="proj-badge"><i class="fas fa-microchip"></i> ECE</div>
+        </div>
+        <div class="project-info">
+          <span class="project-tag">Embedded Systems</span>
+          <h3>Smart Home Automation</h3>
+          <p>Arduino-based IoT home automation with sensor monitoring and mobile control dashboard.</p>
+          <a href="#" class="project-cta">View Details <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TECH STACK
+══════════════════════════════════ -->
+<section id="techstack" class="section dark-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-layer-group"></i> TECH STACK</span>
+      <h2 class="section-title">Tools &amp; <span>Technologies</span></h2>
+      <p class="section-sub">The hardware, software, and platforms powering my work.</p>
+    </div>
+    <div class="tech-grid">
+      <div class="tech-card"><i class="fab fa-html5 tc-icon" style="color:#e34f26"></i><span class="tc-name">HTML5</span></div>
+      <div class="tech-card"><i class="fab fa-css3-alt tc-icon" style="color:#264de4"></i><span class="tc-name">CSS3</span></div>
+      <div class="tech-card"><i class="fab fa-js-square tc-icon" style="color:#f7df1e"></i><span class="tc-name">JavaScript</span></div>
+      <div class="tech-card"><i class="fab fa-python tc-icon" style="color:#3572A5"></i><span class="tc-name">Python</span></div>
+      <div class="tech-card"><i class="fas fa-microchip tc-icon"></i><span class="tc-name">Arduino</span></div>
+      <div class="tech-card"><i class="fas fa-bolt tc-icon"></i><span class="tc-name">Embedded C</span></div>
+      <div class="tech-card"><i class="fab fa-figma tc-icon" style="color:#f24e1e"></i><span class="tc-name">Figma</span></div>
+      <div class="tech-card"><i class="fas fa-paint-brush tc-icon"></i><span class="tc-name">Photoshop</span></div>
+      <div class="tech-card"><i class="fab fa-git-alt tc-icon" style="color:#f05032"></i><span class="tc-name">Git</span></div>
+      <div class="tech-card"><i class="fab fa-github tc-icon"></i><span class="tc-name">GitHub</span></div>
+      <div class="tech-card"><i class="fas fa-wifi tc-icon"></i><span class="tc-name">MQTT / IoT</span></div>
+      <div class="tech-card"><i class="fas fa-project-diagram tc-icon"></i><span class="tc-name">Proteus</span></div>
+      <div class="tech-card"><i class="fas fa-network-wired tc-icon"></i><span class="tc-name">Networking</span></div>
+      <div class="tech-card"><i class="fas fa-terminal tc-icon"></i><span class="tc-name">VS Code</span></div>
+      <div class="tech-card"><i class="fas fa-wave-square tc-icon"></i><span class="tc-name">DSP Tools</span></div>
+      <div class="tech-card"><i class="fas fa-broadcast-tower tc-icon"></i><span class="tc-name">RF / Comm</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TIMELINE
+══════════════════════════════════ -->
+<section id="timeline" class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-stream"></i> MY JOURNEY</span>
+      <h2 class="section-title">Academic &amp; <span>Experience Timeline</span></h2>
+      <p class="section-sub">The path that shaped an ECE engineer and creative developer.</p>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item left reveal-tl">
+        <div class="tl-dot"><i class="fas fa-graduation-cap"></i></div>
+        <div class="tl-card">
+          <div class="tl-meta"><span class="tl-year mono">Nov 2025 — Present</span><span class="tl-type"><i class="fas fa-university"></i> Education</span></div>
+          <h4>B.E. Electronics Communication &amp; Information Engineering</h4>
+          <p>Advanced College of Engineering and Management (ACEM), affiliated with <strong>Institute of Engineering, Tribhuvan University</strong>, Kathmandu, Nepal.</p>
+          <div class="tl-tags"><span><i class="fas fa-microchip"></i> ECE</span><span><i class="fas fa-wifi"></i> IoT</span><span><i class="fas fa-wave-square"></i> DSP</span><span>TU / IOE</span></div>
+        </div>
+      </div>
+      <div class="timeline-item right reveal-tl">
+        <div class="tl-dot"><i class="fas fa-leaf"></i></div>
+        <div class="tl-card">
+          <div class="tl-meta"><span class="tl-year mono">June 2024 — 2025</span><span class="tl-type"><i class="fas fa-briefcase"></i> Experience</span></div>
+          <h4>Head of Information Technology — CCRC Eco Club</h4>
+          <p>Serving as IT Head at CCRC Eco Club, Kathmandu. Managing complete digital presence — social media platforms, content creation, technical activities, and event graphics.</p>
+          <div class="tl-tags"><span><i class="fas fa-share-alt"></i> Social Media</span><span><i class="fas fa-paint-brush"></i> Graphics</span><span><i class="fas fa-laptop"></i> IT Mgmt</span></div>
+        </div>
+      </div>
+      <div class="timeline-item left reveal-tl">
+        <div class="tl-dot"><i class="fas fa-laptop-code"></i></div>
+        <div class="tl-card">
+          <div class="tl-meta"><span class="tl-year mono">2023 — Present</span><span class="tl-type"><i class="fas fa-briefcase"></i> Freelance</span></div>
+          <h4>Freelance Web Developer &amp; Designer</h4>
+          <p>Building responsive websites for clients — combining front-end development with clean UI/UX. Delivered 8+ client projects across Nepal.</p>
+          <div class="tl-tags"><span><i class="fas fa-code"></i> HTML/CSS</span><span><i class="fab fa-js"></i> JS</span><span><i class="fas fa-paint-brush"></i> Photoshop</span></div>
+        </div>
+      </div>
+      <div class="timeline-item right reveal-tl">
+        <div class="tl-dot"><i class="fab fa-python"></i></div>
+        <div class="tl-card">
+          <div class="tl-meta"><span class="tl-year mono">2023</span><span class="tl-type"><i class="fas fa-code"></i> Skills</span></div>
+          <h4>Python &amp; C Programming</h4>
+          <p>Deepened skills in Python and C — scripting, automation, data processing, and embedded system programming for academic and personal projects.</p>
+          <div class="tl-tags"><span><i class="fab fa-python"></i> Python</span><span>C Language</span><span>Algorithms</span></div>
+        </div>
+      </div>
+      <div class="timeline-item left reveal-tl">
+        <div class="tl-dot"><i class="fas fa-star"></i></div>
+        <div class="tl-card">
+          <div class="tl-meta"><span class="tl-year mono">2021</span><span class="tl-type"><i class="fas fa-seedling"></i> Foundation</span></div>
+          <h4>Started Web Design &amp; Programming Journey</h4>
+          <p>Self-taught HTML, CSS, JavaScript, and Adobe Photoshop — began building projects and exploring digital creativity and design.</p>
+          <div class="tl-tags"><span>HTML</span><span>CSS</span><span>Adobe PS</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CERTIFICATIONS
+══════════════════════════════════ -->
+<section id="certifications" class="section dark-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-certificate"></i> CREDENTIALS</span>
+      <h2 class="section-title">Certifications &amp; <span>Achievements</span></h2>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fab fa-html5"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-code"></i> freeCodeCamp</span>
+          <h4>Responsive Web Design</h4>
+          <p>300 hours — HTML, CSS, Flexbox, Grid and accessibility principles.</p>
+          <div class="cert-footer"><span class="cert-year mono">2023</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fab fa-python"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-network-wired"></i> Cisco NetAcad</span>
+          <h4>Python Essentials 1 &amp; 2</h4>
+          <p>Python fundamentals, OOP, file handling and data structures.</p>
+          <div class="cert-footer"><span class="cert-year mono">2024</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fas fa-microchip"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-graduation-cap"></i> Coursera</span>
+          <h4>Introduction to IoT</h4>
+          <p>IoT architecture, sensor networks, MQTT and cloud integration.</p>
+          <div class="cert-footer"><span class="cert-year mono">2024</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fab fa-js"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-play-circle"></i> Udemy</span>
+          <h4>JavaScript — The Complete Guide</h4>
+          <p>Modern JS, ES6+, DOM manipulation and async programming.</p>
+          <div class="cert-footer"><span class="cert-year mono">2023</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fas fa-paint-brush"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-palette"></i> Adobe</span>
+          <h4>Adobe Photoshop Fundamentals</h4>
+          <p>Photo editing, poster design, and digital graphics for print and web.</p>
+          <div class="cert-footer"><span class="cert-year mono">2023</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+      <div class="cert-card">
+        <div class="cert-icon-wrap"><i class="fas fa-network-wired"></i></div>
+        <div class="cert-body">
+          <span class="cert-issuer mono"><i class="fas fa-server"></i> Cisco NetAcad</span>
+          <h4>Networking Basics</h4>
+          <p>TCP/IP, subnetting, routing protocols and network topologies.</p>
+          <div class="cert-footer"><span class="cert-year mono">2025</span><a href="#" class="cert-link">View <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+        <div class="cert-ribbon"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     TESTIMONIALS
+══════════════════════════════════ -->
+<section id="testimonials" class="section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-comments"></i> REVIEWS</span>
+      <h2 class="section-title">What People <span>Say</span></h2>
+    </div>
+    <div class="testimonials-wrapper">
+      <div class="testimonials-track" id="testimonials-track">
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p>"Bibek delivered our company website with exceptional attention to detail. His front-end skills and design sensibility are impressive — the site is fast, beautiful and modern."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fas fa-user-tie"></i></div>
+            <div><strong>Ramesh Sharma</strong><span class="mono">CEO, TechNepal Solutions</span></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p>"As IT Head of CCRC Eco Club, Bibek managed all our digital platforms with great professionalism. His graphic designs for our events were consistently creative and impactful."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fas fa-leaf"></i></div>
+            <div><strong>Club President</strong><span class="mono">CCRC Eco Club, Kathmandu</span></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p>"Bibek built our IoT monitoring dashboard with great attention to real-time data and UI. He clearly understands both the hardware and software sides of a project."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fas fa-solar-panel"></i></div>
+            <div><strong>Priya Joshi</strong><span class="mono">Project Lead, GreenEnergy Nepal</span></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="testi-quote"><i class="fas fa-quote-left"></i></div>
+          <p>"A highly motivated ECE student with strong technical knowledge. Bibek consistently goes beyond what is expected in lab and project work — a real asset to any team."</p>
+          <div class="testi-author">
+            <div class="testi-avatar"><i class="fas fa-chalkboard-teacher"></i></div>
+            <div><strong>Professor, ACEM</strong><span class="mono">Dept. of ECE — TU / IOE</span></div>
+            <div class="testi-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-nav">
+        <button class="testi-btn" id="testi-prev"><i class="fas fa-chevron-left"></i></button>
+        <div class="testi-dots" id="testi-dots"></div>
+        <button class="testi-btn" id="testi-next"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════
+     CONTACT
+══════════════════════════════════ -->
+<section id="contact" class="section dark-section reveal">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-label"><i class="fas fa-satellite-dish"></i> TRANSMISSION</span>
+      <h2 class="section-title">Open a <span>Channel</span></h2>
+      <p class="section-sub">Ready to collaborate on projects, research, or just want to talk tech? Signal me.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-left">
+        <div class="signal-panel">
+          <div class="signal-header">
+            <span class="signal-dot"></span>
+            <span class="mono"><i class="fas fa-broadcast-tower"></i> SIGNAL ACTIVE — AWAITING INPUT</span>
+          </div>
+          <p class="contact-intro">Whether you have a project idea, need a web solution, want to discuss electronics, or simply want to connect — I'm always open to new signals.</p>
+          <div class="contact-tiles">
+            <a href="mailto:bibekyadav22666@gmail.com" class="contact-tile">
+              <div class="ct-icon-wrap"><i class="fas fa-envelope"></i></div>
+              <div><span class="ct-label mono">EMAIL</span><span class="ct-val">bibekyadav22666@gmail.com</span></div>
+              <i class="fas fa-chevron-right ct-go"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/bibek-kumaryadav-b83626375" target="_blank" class="contact-tile">
+              <div class="ct-icon-wrap"><i class="fab fa-linkedin-in"></i></div>
+              <div><span class="ct-label mono">LINKEDIN</span><span class="ct-val">bibek-kumaryadav-b83626375</span></div>
+              <i class="fas fa-chevron-right ct-go"></i>
+            </a>
+            <div class="contact-tile">
+              <div class="ct-icon-wrap"><i class="fas fa-map-marker-alt"></i></div>
+              <div><span class="ct-label mono">LOCATION</span><span class="ct-val">Siraha-22, Madhesh · Kathmandu 🇳🇵</span></div>
+            </div>
+            <a href="https://bibekkryadavportfolio.netlify.app" target="_blank" class="contact-tile">
+              <div class="ct-icon-wrap"><i class="fas fa-globe"></i></div>
+              <div><span class="ct-label mono">PORTFOLIO</span><span class="ct-val">bibekkryadavportfolio.netlify.app</span></div>
+              <i class="fas fa-chevron-right ct-go"></i>
+            </a>
+          </div>
+          <div class="social-section">
+            <span class="mono social-label">// FIND ME ON</span>
+            <div class="social-links">
+              <a href="https://www.linkedin.com/in/bibek-kumaryadav-b83626375" target="_blank" class="social-btn" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+              <a href="mailto:bibekyadav22666@gmail.com" class="social-btn" title="Gmail"><i class="fas fa-envelope"></i></a>
+              <a href="https://bibekkryadavportfolio.netlify.app" target="_blank" class="social-btn" title="Portfolio"><i class="fas fa-globe"></i></a>
+              <a href="#" class="social-btn" title="GitHub"><i class="fab fa-github"></i></a>
+              <a href="#" class="social-btn" title="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-right">
+        <div class="form-terminal">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span class="td-dot tdred"></span>
+              <span class="td-dot tdyellow"></span>
+              <span class="td-dot tdgreen"></span>
+            </div>
+            <span class="mono terminal-title">~/bibek/message.send() <i class="fas fa-terminal" style="color:var(--cyan);font-size:10px;"></i></span>
+          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row-2">
+              <div class="form-group">
+                <label><span class="mono field-num">01.</span> <i class="fas fa-user" style="color:var(--cyan);font-size:11px"></i> Your Name</label>
+                <input type="text" id="name" placeholder="John Doe" required>
+              </div>
+              <div class="form-group">
+                <label><span class="mono field-num">02.</span> <i class="fas fa-envelope" style="color:var(--cyan);font-size:11px"></i> Email</label>
+                <input type="email" id="email" placeholder="you@example.com" required>
+              </div>
+            </div>
+            <div class="form-group">
+              <label><span class="mono field-num">03.</span> <i class="fas fa-tag" style="color:var(--cyan);font-size:11px"></i> Subject</label>
+              <input type="text" id="subject" placeholder="Project Collaboration / Tech Talk">
+            </div>
+            <div class="form-group">
+              <label><span class="mono field-num">04.</span> <i class="fas fa-comment-dots" style="color:var(--cyan);font-size:11px"></i> Message</label>
+              <textarea id="message" rows="5" placeholder="Hello Bibek, I'd like to..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+              <i class="fas fa-paper-plane"></i><span>Transmit Message</span>
+            </button>
+            <div class="form-success" id="form-success">
+              <i class="fas fa-check-circle"></i> Transmission successful! I'll respond within 24hrs.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-line"></div>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <i class="fas fa-microchip footer-icon"></i>
+      <div>
+        <div class="footer-logo-text">BK<span class="cyan">.</span>dev</div>
+        <div class="mono footer-dept"><i class="fas fa-graduation-cap" style="color:var(--cyan)"></i> B.E. ECE · ACEM · Tribhuvan University</div>
+      </div>
+    </div>
+    <div class="footer-links">
+      <a href="#home"><i class="fas fa-home"></i> Home</a>
+      <a href="#about"><i class="fas fa-id-badge"></i> About</a>
+      <a href="#services"><i class="fas fa-cogs"></i> Services</a>
+      <a href="#portfolio"><i class="fas fa-folder-open"></i> Work</a>
+      <a href="#contact"><i class="fas fa-satellite-dish"></i> Contact</a>
+    </div>
+    <p class="footer-copy">© 2025 Bibek Kumar Yadav — Built with <span class="heart">❤</span> &amp; <i class="fas fa-bolt" style="color:var(--cyan)"></i> in Nepal</p>
+    <a href="#home" class="back-top" title="Back to Top"><i class="fas fa-arrow-up"></i></a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
